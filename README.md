@@ -123,3 +123,13 @@ This project is developed for educational purposes. Scan only websites that you 
 **Ajay Sai Kumar Gatreddi**
 
 GitHub: https://github.com/Ajaygatreddi7
+## Project Screenshots
+
+### 1. Security Dashboard
+![Security Dashboard](screenshots/dashboard.png)
+
+### 2. Website Scan Results
+![Scan Results](screenshots/scan-results.png)
+
+### 3. Scan History
+![Scan History](screenshots/scan-history.png)
