@@ -1,0 +1,407 @@
+
+/* ==============================
+   GLOBAL STYLES
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #0b1120;
+    color: #e2e8f0;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+
+/* ==============================
+   HEADER
+============================== */
+
+header {
+    text-align: center;
+    padding: 45px 20px;
+    background: linear-gradient(135deg, #111c35, #172554);
+    border-bottom: 1px solid #263b60;
+}
+
+header h1 {
+    color: #38bdf8;
+    font-size: 34px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+header p {
+    color: #cbd5e1;
+    font-size: 15px;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+============================== */
+
+main {
+    max-width: 1150px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+
+/* ==============================
+   COMMON SECTIONS
+============================== */
+
+.scanner,
+.results {
+    background: #172033;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 28px;
+    border: 1px solid #293750;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.scanner h2,
+.results h2 {
+    color: #38bdf8;
+    margin-bottom: 12px;
+    font-size: 23px;
+}
+
+.scanner p,
+.results > p {
+    color: #aebed3;
+    margin-bottom: 20px;
+}
+
+
+/* ==============================
+   SCANNER FORM
+============================== */
+
+form {
+    display: flex;
+    gap: 12px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #40516e;
+    border-radius: 8px;
+    background: #0b1426;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+button {
+    padding: 14px 23px;
+    background: #0284c7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0369a1;
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   DASHBOARD CARDS
+============================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.dashboard-card {
+    background: linear-gradient(145deg, #1e2d47, #111c30);
+    padding: 24px 18px;
+    border-radius: 12px;
+    border: 1px solid #344762;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    border-color: #38bdf8;
+}
+
+.dashboard-card h3 {
+    color: #aebed3;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card h1 {
+    color: #38bdf8;
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.dashboard-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   RISK CARD COLORS
+============================== */
+
+.dashboard-card:nth-child(3) h1 {
+    color: #4ade80;
+}
+
+.dashboard-card:nth-child(4) h1 {
+    color: #fbbf24;
+}
+
+.dashboard-card:nth-child(5) h1 {
+    color: #f87171;
+}
+
+
+/* ==============================
+   SCAN RESULT CARDS
+============================== */
+
+.result-card {
+    background: #0e192c;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 16px;
+    border: 1px solid #2d3c55;
+}
+
+.result-card p {
+    color: #cbd5e1;
+    overflow-wrap: anywhere;
+    margin-top: 8px;
+}
+
+.result-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.result-heading h3 {
+    color: #e2e8f0;
+    font-size: 17px;
+}
+
+
+/* ==============================
+   SECURITY STATUS
+============================== */
+
+.PASS {
+    color: #4ade80;
+    font-weight: bold;
+}
+
+.WARNING {
+    color: #fbbf24;
+    font-weight: bold;
+}
+
+.FAIL {
+    color: #f87171;
+    font-weight: bold;
+}
+
+.INFO {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+
+/* ==============================
+   SECURITY SCORE
+============================== */
+
+.score-card {
+    text-align: center;
+    padding: 30px;
+}
+
+.score-card h1 {
+    font-size: 52px;
+    color: #38bdf8;
+    margin: 12px 0;
+}
+
+.score-card h3 {
+    color: #fbbf24;
+}
+
+.score-bar {
+    width: 100%;
+    height: 13px;
+    background: #334155;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 20px 0;
+}
+
+.score-progress {
+    height: 100%;
+    background: linear-gradient(90deg, #0284c7, #38bdf8);
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+
+/* ==============================
+   PDF DOWNLOAD SECTION
+============================== */
+
+.download-section {
+    background: #10243b;
+    padding: 23px;
+    margin-top: 22px;
+    border-radius: 10px;
+    border: 1px solid #245078;
+}
+
+.download-section h3 {
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.download-section p {
+    color: #cbd5e1;
+    margin-bottom: 15px;
+}
+
+.findings-title {
+    margin-top: 30px;
+}
+
+
+/* ==============================
+   SCAN HISTORY TABLE
+============================== */
+
+.history-table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: #0e192c;
+}
+
+th {
+    background: #075985;
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-size: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #334155;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+tr:hover td {
+    background: #1e293b;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    text-align: center;
+    padding: 28px 15px;
+    background: #111c30;
+    color: #94a3b8;
+    border-top: 1px solid #263b60;
+}
+
+footer p {
+    margin: 5px;
+    font-size: 13px;
+}
+
+
+/* ==============================
+   MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 650px) {
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    .scanner,
+    .results {
+        padding: 20px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .score-card h1 {
+        font-size: 40px;
+    }
+
+    .result-heading {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 380px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}

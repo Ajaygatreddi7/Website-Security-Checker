@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Website Security Checker</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>Website Security Checker</h1>
+        <p>Professional Website Security Analysis Dashboard</p>
+    </header>
+
+    <main>
+
+        <!-- DASHBOARD -->
+        <section class="results dashboard">
+
+            <h2>Security Dashboard</h2>
+
+            <p>Overview of all website security scans.</p>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <h3>Total Scans</h3>
+                    <h1>{{ stats.total_scans }}</h1>
+                    <p>Websites scanned</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Average Score</h3>
+                    <h1>{{ stats.average_score }}/100</h1>
+                    <p>Overall security score</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Low Risk</h3>
+                    <h1>{{ stats.low_risk }}</h1>
+                    <p>Low risk scans</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>Medium Risk</h3>
+                    <h1>{{ stats.medium_risk }}</h1>
+                    <p>Medium risk scans</p>
+                </div>
+
+                <div class="dashboard-card">
+                    <h3>High Risk</h3>
+                    <h1>{{ stats.high_risk }}</h1>
+                    <p>High risk scans</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEBSITE SCANNER -->
+        <section class="scanner">
+
+            <h2>Website Security Scanner</h2>
+
+            <p>Enter a website URL to begin security analysis.</p>
+
+            <form method="POST" action="{{ url_for('home') }}">
+
+                <input
+                    type="text"
+                    name="website"
+                    placeholder="https://example.com"
+                    value="{{ website }}"
+                    required
+                >
+
+                <button type="submit">Scan Website</button>
+
+            </form>
+
+        </section>
+
+
+        <!-- SCAN RESULTS -->
+        {% if results %}
+
+        <section class="results">
+
+            <h2>Security Scan Results</h2>
+
+            {% if results is mapping %}
+
+                <div class="result-card">
+                    <h3>Scan Error</h3>
+                    <p>{{ results.error }}</p>
+                </div>
+
+            {% else %}
+
+                <!-- SECURITY SCORE -->
+                <div class="result-card score-card">
+
+                    <h3>Website Security Score</h3>
+
+                    <h1>{{ risk_score }}/100</h1>
+
+                    <h3>{{ risk_level }}</h3>
+
+                    <div class="score-bar">
+                        <div class="score-progress"
+                             style="width: {{ risk_score }}%;">
+                        </div>
+                    </div>
+
+                    <p>Score based on detected warnings and failures.</p>
+
+                </div>
+
+
+                <!-- PDF DOWNLOAD -->
+                <div class="download-section">
+
+                    <h3>Download Security Report</h3>
+
+                    <p>Generate a PDF containing your scan results.</p>
+
+                    <form method="POST"
+                          action="{{ url_for('download_report') }}">
+
+                        <input
+                            type="hidden"
+                            name="website"
+                            value="{{ website }}"
+                        >
+
+                        <button type="submit">
+                            Download PDF Report
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- SECURITY FINDINGS -->
+                <h2 class="findings-title">
+                    Detailed Security Findings
+                </h2>
+
+                {% for item in results %}
+
+                <div class="result-card">
+
+                    <div class="result-heading">
+
+                        <h3>{{ item.name }}</h3>
+
+                        <span class="{{ item.status }}">
+                            {{ item.status }}
+                        </span>
+
+                    </div>
+
+                    <p>{{ item.details }}</p>
+
+                </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        </section>
+
+        {% endif %}
+
+
+        <!-- SCAN HISTORY -->
+        <section class="results history-section">
+
+            <h2>Scan History</h2>
+
+            <p>Previously scanned websites and their security scores.</p>
+
+            {% if history %}
+
+            <div class="history-table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Website</th>
+                            <th>Score</th>
+                            <th>Risk Level</th>
+                            <th>Scan Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for scan in history %}
+
+                        <tr>
+                            <td>{{ scan["id"] }}</td>
+                            <td>{{ scan["website"] }}</td>
+                            <td>{{ scan["security_score"] }}/100</td>
+                            <td>{{ scan["risk_level"] }}</td>
+                            <td>{{ scan["scan_date"] }}</td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+                <p>No scan history available.</p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>Website Security Checker | Cybersecurity Project</p>
+
+        <p>Developed for educational and authorized security testing.</p>
+
+    </footer>
+
+</body>
+
+</html>
